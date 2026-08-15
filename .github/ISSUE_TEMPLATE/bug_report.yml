@@ -6,7 +6,8 @@ body:
     attributes:
       value: |
         Thanks for taking the time to report this. If you opened this from the
-        extension, the version and browser fields below are already filled in.
+        extension, most fields below are already filled in — please just pick
+        your browser, since we can't detect that reliably.
 
   - type: textarea
     id: what-happened
@@ -44,6 +45,9 @@ body:
     id: browser
     attributes:
       label: Browser
+      description: >
+        Please select this yourself — Arc and Chrome are indistinguishable to
+        the extension, so we can't fill it in for you.
       options:
         - Chrome
         - Arc
@@ -53,6 +57,13 @@ body:
         - Other Chromium browser
     validations:
       required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Filled in automatically. Platform and engine version.
+      placeholder: "Chromium 141 on macOS"
 
   - type: input
     id: page-context
