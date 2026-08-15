@@ -1,0 +1,53 @@
+name: ✨ Feature request
+description: Suggest a new feature or an improvement to an existing one
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have a look through [existing requests](../../issues?q=is%3Aissue+label%3Aenhancement)
+        first — a 👍 on one that already exists is more useful than a duplicate.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: >
+        Describe the friction you hit in your actual workflow, not just the
+        feature. Knowing the underlying problem often leads to a better solution
+        than the one first imagined.
+      placeholder: >
+        I review MRs across six projects and I can't tell at a glance which ones
+        have been waiting on me the longest.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: What would you like it to do?
+      placeholder: >
+        Sort the MR list by how long the review has been pending, or show a
+        "waiting N days" badge on rows where I'm a reviewer.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of GitLab Plus?
+      options:
+        - MR list (filters, badges, quick approve)
+        - Reviewer presets
+        - Sidebar / pinned filters
+        - Extension popup or settings
+        - Something new
+        - Not sure
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Extension version
+      placeholder: "1.2.0"

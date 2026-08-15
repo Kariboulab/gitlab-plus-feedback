@@ -1,0 +1,81 @@
+name: 🐞 Bug report
+description: Something in GitLab Plus is broken or behaving unexpectedly
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. If you opened this from the
+        extension, the version and browser fields below are already filled in.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected instead.
+      placeholder: |
+        When I click a reviewer preset on an existing MR, my unsaved
+        description changes are lost.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open an existing merge request and click Edit
+        2. Type something in the description
+        3. Click a reviewer preset
+        4. The page reloads and my text is gone
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Extension version
+      description: Found in the extension popup, or on chrome://extensions
+      placeholder: "1.2.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      options:
+        - Chrome
+        - Arc
+        - Edge
+        - Brave
+        - Opera
+        - Other Chromium browser
+    validations:
+      required: true
+
+  - type: input
+    id: page-context
+    attributes:
+      label: Where in GitLab did this happen?
+      description: The kind of page, not the URL — please don't paste internal project paths.
+      placeholder: "MR list (dashboard) / MR edit page / MR create page"
+
+  - type: textarea
+    id: console
+    attributes:
+      label: Console errors
+      description: >
+        Optional but very helpful. Open DevTools (F12) → Console, reproduce the
+        problem, and paste anything mentioning "GitLab Plus".
+      render: shell
+
+  - type: checkboxes
+    id: no-private-data
+    attributes:
+      label: Before submitting
+      options:
+        - label: >
+            I've removed any private information (internal URLs, project names,
+            tokens, colleague names) from this report.
+          required: true
